@@ -133,6 +133,13 @@ void UAuraAttributeSet::HandleIncomingDamage(const FEffectProperties& Props)
 {
 	const float LocalIncomingDamage = GetIncomingDamage();
 	SetIncomingDamage(0.f);
+	
+	// Debuff
+	if(UAuraAbilitySystemLibrary::IsSuccessfulDebuff(Props.EffectContextHandle))
+	{
+		HandleDebuff(Props);
+	}
+	
 	if (LocalIncomingDamage > 0.f)
 	{
 		// GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, FString::Printf(TEXT("Damage Taken: %f"), LocalIncomingDamage));
@@ -174,12 +181,6 @@ void UAuraAttributeSet::HandleIncomingDamage(const FEffectProperties& Props)
 		const bool bBlockedHit = UAuraAbilitySystemLibrary::IsBlockedHit(Props.EffectContextHandle);
 		const bool bCriticalHit = UAuraAbilitySystemLibrary::IsCriticalHit(Props.EffectContextHandle);
 		ShowFloatingDamage(Props, LocalIncomingDamage, bBlockedHit, bCriticalHit);
-
-		// Debuff
-		if(UAuraAbilitySystemLibrary::IsSuccessfulDebuff(Props.EffectContextHandle))
-		{
-			HandleDebuff(Props);
-		}
 	}
 }
 

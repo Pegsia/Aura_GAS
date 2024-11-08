@@ -44,7 +44,10 @@ void UOverlayWidgetController::BindCallBacksToDependencies()
 				if (Tag.MatchesTag(MessageTag))
 				{
 					FUIWidgetRow* Row = GetDataTableRowByTag<FUIWidgetRow>(MessageWidgetDataTable, Tag);
-					MessageWidgetRowDelegate.Broadcast(*Row);
+					if(Row)
+					{
+						MessageWidgetRowDelegate.Broadcast(*Row);
+					}					
 				}
 			}
 		});

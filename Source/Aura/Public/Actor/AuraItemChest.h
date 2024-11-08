@@ -33,6 +33,11 @@ public:
 	virtual void LoadActor_Implementation() override;
 	/** End  ISaveGameInterface Interface */
 
+	UPROPERTY(EditDefaultsOnly, Category = "Glow")
+	bool bIsTrap = false;
+	
+	UFUNCTION(BlueprintImplementableEvent)
+	void ApplyTrapAbility();
 	
 protected:
 	virtual void BeginPlay() override;
@@ -54,7 +59,7 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Spawn")
 	FName SpawnSocketName = FName("SpawnLocation");
 	
-	UPROPERTY(EditDefaultsOnly, Category = "Spawn")
+	UPROPERTY(EditAnywhere, Category = "Spawn")
 	TArray<TSubclassOf<AActor>> ItemsToSpawn;
 	
 	UPROPERTY(VisibleAnywhere, Category = "Component")

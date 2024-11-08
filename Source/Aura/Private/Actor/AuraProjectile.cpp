@@ -11,6 +11,7 @@
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "AuraAbilitySystemLibrary.h"
+#include "AuraGameplayTags.h"
 
 AAuraProjectile::AAuraProjectile()
 {
@@ -71,6 +72,13 @@ void AAuraProjectile::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, 
 	{
 		if (UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(OtherActor))
 		{
+			if(bIsTrapProjectile)
+			{
+				DamageEffectProperties.SourceASC = TargetASC;
+				DamageEffectProperties.DamageEffectClass = DamageEffectClass;
+				DamageEffectProperties.DamageType = FAuraGameplayTags::Get().Damage_Fire;
+				DamageEffectProperties.BaseDamage = 10.f;
+			}
 			FRotator Rotator = GetActorRotation();
 			Rotator.Pitch = 45.f;
 			DamageEffectProperties.KnockBackVector = Rotator.Vector() * DamageEffectProperties.KnockBackMagnitude;
@@ -93,8 +101,11 @@ void AAuraProjectile::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, 
 bool AAuraProjectile::IsValidOverlapped(const AActor* OtherActor) const
 {
 	if(OtherActor == GetInstigator()) return false;
-	if(UAuraAbilitySystemLibrary::IsFriend(OtherActor, GetInstigator())) return false;
-	return true;
+	if(!GetInstigator())
+	{
+		return !UAuraAbilitySystemLibrary::IsFriend(OtherActor, GetOwner());
+	}
+	return !UAuraAbilitySystemLibrary::IsFriend(OtherActor, GetInstigator());
 }
 
 void AAuraProjectile::OnHit()

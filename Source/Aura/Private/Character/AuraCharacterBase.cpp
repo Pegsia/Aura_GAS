@@ -11,7 +11,6 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
-#include "Passive/AuraPassiveNiagaraComponent.h"
 
 AAuraCharacterBase::AAuraCharacterBase()
 {
@@ -123,6 +122,7 @@ void AAuraCharacterBase::OnRep_Burned()
 void AAuraCharacterBase::StunTagChanged(const FGameplayTag CallbackTag, int32 TagCount)
 {
 	bIsStunned = TagCount > 0;
+	OnRep_Stunned();
 	GetCharacterMovement()->MaxWalkSpeed = bIsStunned ? 0.f : BaseWalkSpeed;
 }
 

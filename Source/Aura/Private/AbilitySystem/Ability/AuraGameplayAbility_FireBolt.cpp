@@ -46,23 +46,23 @@ void UAuraGameplayAbility_FireBolt::SpawnProjectiles(const FVector& ProjectileTa
 		
 			Projectile->DamageEffectProperties = SetDamageEffectProperties();
 
-			// Homing Target is Combat Character
-			if(HomingTarget && HomingTarget->Implements<UCombatInterface>())
-			{
-				Projectile->MovementComponent->HomingTargetComponent = HomingTarget->GetRootComponent();
-			}
-			else
-			{
-				// HomingTargetComponent is Weak Pointer, mark HomingTargetSceneComponent as UPROPERTY(), let UE Handles GC
-				HomingTargetSceneComponent = NewObject<USceneComponent>(USceneComponent::StaticClass());
-				HomingTargetSceneComponent->SetWorldLocation(ProjectileTargetLocation);
-				Projectile->MovementComponent->HomingTargetComponent = HomingTargetSceneComponent;			
-			}
-			Projectile->MovementComponent->HomingAccelerationMagnitude = FMath::FRandRange(MinHomingAcceleration, MaxHomingAcceleration);
 			if(GetAbilityLevel() > 1 && bLaunchHomingProjectiles)
 			{
+				// Homing Target is Combat Character
+				if(HomingTarget && HomingTarget->Implements<UCombatInterface>())
+				{
+					Projectile->MovementComponent->HomingTargetComponent = HomingTarget->GetRootComponent();
+				}
+				else
+				{
+					// HomingTargetComponent is Weak Pointer, mark HomingTargetSceneComponent as UPROPERTY(), let UE Handles GC
+					HomingTargetSceneComponent = NewObject<USceneComponent>(USceneComponent::StaticClass());
+					HomingTargetSceneComponent->SetWorldLocation(ProjectileTargetLocation);
+					Projectile->MovementComponent->HomingTargetComponent = HomingTargetSceneComponent;			
+				}
+				Projectile->MovementComponent->HomingAccelerationMagnitude = FMath::FRandRange(MinHomingAcceleration, MaxHomingAcceleration);
 				Projectile->MovementComponent->bIsHomingProjectile = bLaunchHomingProjectiles;
-			}			
+			}
 			
 			Projectile->FinishSpawning(SpawnTransform);
 		}

@@ -4,6 +4,9 @@
 #include "Actor/AuraEffectActor.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
+#include "AuraAbilitySystemComponent.h"
+#include "AuraGameplayAbility.h"
+#include "AuraGameplayTags.h"
 #include "Aura/Aura.h"
 #include "Aura/AuraLogChannels.h"
 
@@ -20,7 +23,7 @@ AAuraEffectActor::AAuraEffectActor()
 	EffectMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	EffectMesh->SetGenerateOverlapEvents(false);
 
-	SetReplicates(true);
+	bReplicates = true;
 }
 
 void AAuraEffectActor::BeginPlay()
@@ -96,6 +99,45 @@ void AAuraEffectActor::ApplyEffectToTarget(AActor* TargetActor, TSubclassOf<UGam
 
 void AAuraEffectActor::OnBeginOverlap(AActor* TargetActor)
 {
+	if(bEquipAbility)
+	{
+		if(UAuraAbilitySystemComponent* AuraASC = Cast<UAuraAbilitySystemComponent>(UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(TargetActor)))
+		{			
+			FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(AbilityClass.LoadSynchronous(), 1);
+			if (const UAuraGameplayAbility* AuraAbility = Cast<UAuraGameplayAbility>(AbilitySpec.Ability))
+			{
+				AbilitySpec.DynamicAbilityTags.AddTag(AuraAbility->StartupInputTag);
+				AbilitySpec.DynamicAbilityTags.AddTag(FAuraGameplayTags::Get().Abilities_Status_Equipped);
+				AuraASC->GiveAbility(AbilitySpec);
+				AuraASC->ClientEquipAbility(AbilityTag, FAuraGameplayTags::Get().Abilities_Status_Equipped, AuraAbility->StartupInputTag, FGameplayTag());
+			}
+			
+			// AuraASC->ServerEquipAbility(AbilityTag, AbilityInputTag);
+			
+			// FStreamableManager& StreamableManager = UAssetManager::GetStreamableManager();
+			// FSoftObjectPath ObjectPath = AbilityClass.ToSoftObjectPath();
+			
+			// TSharedPtr<FStreamableHandle> AbilityClassHandle = StreamableManager.RequestAsyncLoad(
+			// 	ObjectPath,
+			// 	FStreamableDelegate::CreateLambda([=]()
+			// 	{
+			// 		if(UObject* LoadedObj = AbilityClassHandle.Get()->GetLoadedAsset())
+			// 		{
+			// 			UClass* Class = Cast<UClass>(LoadedObj);
+			// 			FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(Class, 1);
+			// 			if (const UAuraGameplayAbility* AuraAbility = Cast<UAuraGameplayAbility>(AbilitySpec.Ability))
+			// 			{
+			// 				AbilitySpec.DynamicAbilityTags.AddTag(AuraAbility->StartupInputTag);
+			// 				AbilitySpec.DynamicAbilityTags.AddTag(FAuraGameplayTags::Get().Abilities_Status_Equipped);
+			// 				AuraASC->GiveAbility(AbilitySpec);
+			// 			}
+			// 			AuraASC->ServerEquipAbility(AbilityTag, AbilityInputTag);
+			// 		}
+			// 	}));
+		}
+		Destroy();
+	}
+	
 	if(TargetActor->ActorHasTag(ACTOR_TAG_ENEMY) && !bApplyEffectsToEnemies) return;
 		
 	if (InstantEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnBeginOverlap)

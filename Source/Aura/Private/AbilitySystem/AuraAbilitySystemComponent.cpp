@@ -75,7 +75,9 @@ void UAuraAbilitySystemComponent::AddCharacterStartupPassiveAbilities(const TArr
 	{
 		FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(AbilityClass, 1);
 		AbilitySpec.DynamicAbilityTags.AddTag(FAuraGameplayTags::Get().Abilities_Status_Equipped);
-		GiveAbilityAndActivateOnce(AbilitySpec);
+		GiveAbility(AbilitySpec);
+		TryActivateAbility(AbilitySpec.Handle);
+		// GiveAbilityAndActivateOnce(AbilitySpec);
 	}
 }
 

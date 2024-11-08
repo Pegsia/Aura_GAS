@@ -44,7 +44,6 @@ bool UAuraGameplayAbility_Damage::SetDamageAbilityProperties()
 	return false;
 }
 
-
 FDamageEffectProperties UAuraGameplayAbility_Damage::SetDamageEffectProperties(AActor* TargetActor,
 	FVector InRadialDamageOrigin, bool bOverrideKnockBackDirection, FVector KnockBackDirectionOverride,
 	bool bOverrideDeathImpulse, FVector DeathImpulseDirectionOverride, bool bOverridePitch, float PitchOverride) const

@@ -75,7 +75,8 @@ public:
 
 	// Spell Menu Descriptions
 	bool GetDescriptionsByAbilityTag(const FGameplayTag& AbilityTag, FString& OutCurrentLevelDescription, FString& OutNextLevelDescription);
-protected:
+	
+// protected:
 	// Send Up Ability Info For Spell Globes
 	virtual void OnRep_ActivateAbilities() override;
 

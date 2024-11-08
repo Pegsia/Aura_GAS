@@ -47,8 +47,8 @@ void AAuraEnemySpawnVolume::OnBoxOverlap(UPrimitiveComponent* OverlappedComponen
 
 void AAuraEnemySpawnVolume::LoadActor_Implementation()
 {
-	if(bReached)
-	{
-		Destroy();
-	}
+	// if(bReached)
+	// {
+	// 	Destroy();
+	// }
 }

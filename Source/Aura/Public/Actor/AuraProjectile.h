@@ -27,6 +27,12 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, Category = "LifeTime")
 	bool bDestroyAfterOverlap = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (ExposeOnSpawn), Category = "Trap")
+	bool bIsTrapProjectile = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (EditCondition = "bIsTrapProjectile", ExposeOnSpawn), Category = "Trap")
+	TSubclassOf<UGameplayEffect> DamageEffectClass;
 	
 protected:
 	virtual void BeginPlay() override;	

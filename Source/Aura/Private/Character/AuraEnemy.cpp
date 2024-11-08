@@ -128,6 +128,7 @@ void AAuraEnemy::SpawnOneItem()
 	}
 	LootItem->FinishSpawning(SpawnTransform);
 	LootItem->NetMulticastSpawnTransform();
+	LootItem->SetActorLocation(FVector(LootItem->GetActorLocation().X, LootItem->GetActorLocation().Y, 10.f));
 	++SpawnLootCount;
 }
 

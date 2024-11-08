@@ -19,8 +19,8 @@ AAuraItemChest::AAuraItemChest()
 	OpenEffectMesh = CreateDefaultSubobject<UStaticMeshComponent>("OpenEffectMesh");
 	OpenEffectMesh->SetupAttachment(GetRootComponent());
 	OpenEffectMesh->SetVisibility(false, false);
-	
-	SetReplicates(true);
+
+	bReplicates = true;
 }
 
 void AAuraItemChest::BeginPlay()
@@ -38,6 +38,10 @@ void AAuraItemChest::Interact_Implementation()
 		bLidOpened = true;
 		OpenChest();
 		SpawnItems();
+		if(bIsTrap)
+		{
+			ApplyTrapAbility();
+		}
 	}
 }
 
@@ -54,14 +58,12 @@ void AAuraItemChest::LoadActor_Implementation()
 	}	
 }
 
-// void AAuraItemChest::OpenChest_Implementation()
 void AAuraItemChest::OpenChest() const
 {
 	LidMesh->SetRelativeRotation(FRotator(110.f, 0.f, 0.f));
 	OpenEffectMesh->SetVisibility(true, false);
 }
 
-// void AAuraItemChest::SpawnItems_Implementation()
 void AAuraItemChest::SpawnItems()
 {
 	FTransform SpawnTransform;
@@ -73,7 +75,6 @@ void AAuraItemChest::SpawnItems()
 		AActor* LootItem = GetWorld()->SpawnActor<AActor>(ActorClass, SpawnTransform);
 		if(AAuraEffectActor* EffectItem = Cast<AAuraEffectActor>(LootItem))
 		{
-			EffectItem->ForceNetUpdate();
 			EffectItem->bPauseTickMovement = true;
 			EffectItem->SetLifeSpan(10.f);
 			EffectItem->NetMulticastSpawnTransform();

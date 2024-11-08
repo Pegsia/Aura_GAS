@@ -7,6 +7,7 @@
 #include "GameplayEffectTypes.h"
 #include "AuraEffectActor.generated.h"
 
+class UAuraGameplayAbility;
 class UGameplayEffect;
 class UAbilitySystemComponent;
 class UTimelineComponent;
@@ -44,6 +45,18 @@ public:
 	
 	UFUNCTION(BlueprintNativeEvent)
 	void SpawnTransform();
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ability")
+	bool bEquipAbility = false;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta=(EditCondition = "bEquipAbility"), Category = "Ability")
+	TSoftClassPtr<UAuraGameplayAbility> AbilityClass;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta=(EditCondition = "bEquipAbility"), Category = "Ability")
+	FGameplayTag AbilityTag;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta=(EditCondition = "bEquipAbility"), Category = "Ability")
+	FGameplayTag AbilityInputTag;
 	
 	virtual void Tick(float DeltaSeconds) override;
 	
