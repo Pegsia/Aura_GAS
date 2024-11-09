@@ -259,6 +259,7 @@ void UAuraAttributeSet::HandleDebuff(const FEffectProperties& Props)
 		DebuffEffect->InheritableOwnedTagsContainer.AddTag(AuraTags.Player_Block_InputReleased);
 	}
 
+	DebuffEffect->InheritableOwnedTagsContainer.AddTag(AuraTags.RemoveAfterDead);
 	if(const FGameplayEffectSpec* DebuffSpec = new FGameplayEffectSpec(DebuffEffect, DebuffContextHandle, 1.f))
 	{
 		FAuraGameplayEffectContext* AuraContext = static_cast<FAuraGameplayEffectContext*>(DebuffSpec->GetContext().Get());

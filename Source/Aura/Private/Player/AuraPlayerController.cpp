@@ -97,23 +97,6 @@ void AAuraPlayerController::SetMagicCircleLocation()
 	}
 }
 
-void AAuraPlayerController::InitTutorial()
-{	
-	if(UUserWidget* TutorialWidget = CreateWidget<UUserWidget>(this, TutorialWidgetClass))
-	{
-		TutorialWidget->AddToViewport();
-		FTimerHandle TutorialHandle;
-		FTimerDelegate TutorialDelegate = FTimerDelegate::CreateLambda([TutorialWidget]()
-		{
-			if(TutorialWidget)
-			{
-				TutorialWidget->RemoveFromParent();
-			}
-		});
-		GetWorldTimerManager().SetTimer(TutorialHandle, TutorialDelegate, 10.f, false);
-	}
-}
-
 void AAuraPlayerController::ShowDamageNumber_Implementation(float DamageAmount, ACharacter* TargetCharacter, bool bBlockedHit, bool bCriticalHit)
 {
 	SCOPE_CYCLE_COUNTER(STAT_DamageText);

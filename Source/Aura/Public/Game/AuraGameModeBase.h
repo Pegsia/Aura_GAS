@@ -73,7 +73,7 @@ public:
 	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
 
 	// Player Dead
-	void PlayerDead(APlayerController* PC) const;
+	void PlayerDead(APlayerController* PC);
 	
 protected:
 	virtual void BeginPlay() override;

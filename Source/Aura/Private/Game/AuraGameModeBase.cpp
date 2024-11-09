@@ -12,7 +12,6 @@
 #include "Kismet/GameplayStatics.h"
 #include "Serialization/ObjectAndNameAsStringProxyArchive.h"
 #include "UI/ViewModel/MVVM_LoadSlot.h"
-#include "GameFramework/Character.h"
 
 void AAuraGameModeBase::BeginPlay()
 {
@@ -204,25 +203,29 @@ AActor* AAuraGameModeBase::ChoosePlayerStart_Implementation(AController* Player)
 	return nullptr;
 }
 
-void AAuraGameModeBase::PlayerDead(APlayerController* PC) const
+void AAuraGameModeBase::PlayerDead(APlayerController* PC)
 {
-	FTimerHandle DeathTimerHandle;
-	FTimerDelegate DeathTimerDelegate;
-	
-	DeathTimerDelegate.BindLambda([PC]()
+	if(HasAuthority())
 	{
-		if(AAuraHUD* AuraHUD = PC->GetHUD<AAuraHUD>())
+		FTimerHandle DeathTimerHandle;
+		FTimerDelegate DeathTimerDelegate;
+	
+		DeathTimerDelegate.BindLambda([PC]()
 		{
-			AuraHUD->CharacterDeadFinished();
-		}
-		PC->UnPossess();
-		PC->ServerRestartPlayer();
-	});
-	GetWorldTimerManager().SetTimer(DeathTimerHandle, DeathTimerDelegate, 2.f, false);
+			if(AAuraHUD* AuraHUD = PC->GetHUD<AAuraHUD>())
+			{
+				AuraHUD->CharacterDeadFinished();
+			}
+			PC->ChangeState(NAME_Inactive);
+			PC->UnPossess();
+			PC->ServerRestartPlayer();
+		});
+		GetWorldTimerManager().SetTimer(DeathTimerHandle, DeathTimerDelegate, 2.f, false);
+	}
 	
 	// if(UAuraSaveGame_LoadSlot* AuraSaveGame = LoadInGameProgressData())
 	// {
-	// 	UGameplayStatics::OpenLevel(Character, FName(AuraSaveGame->DestinationMapAssetName));
+	// 	UGameplayStatics::OpenLevel(this, FName(AuraSaveGame->DestinationMapAssetName));
 	// }
 }
 

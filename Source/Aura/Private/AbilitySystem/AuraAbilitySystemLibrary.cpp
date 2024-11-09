@@ -299,7 +299,13 @@ void UAuraAbilitySystemLibrary::ShowPopUpWidget(TSubclassOf<UUserWidget> InWidge
 	SaveWidgetComponent->SetWidgetClass(InWidgetClass);
 	FTimerHandle DestroyHandle;
 	FTimerDelegate Delegate;
-	Delegate.BindLambda([SaveWidgetComponent](){ SaveWidgetComponent->DestroyComponent(); });
+	Delegate.BindLambda([SaveWidgetComponent]()
+	{
+		if(IsValid(SaveWidgetComponent))
+		{
+			SaveWidgetComponent->DestroyComponent();
+		}
+	});
 	Outer->GetWorld()->GetTimerManager().SetTimer(DestroyHandle, Delegate, DurationTime, false);
 }
 

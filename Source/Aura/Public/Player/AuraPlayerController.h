@@ -51,7 +51,8 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	void TogglePauseMenu();
-	
+
+	UFUNCTION(BlueprintImplementableEvent)
 	void InitTutorial();
 	
 protected:

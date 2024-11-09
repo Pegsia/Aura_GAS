@@ -242,6 +242,9 @@ void AAuraCharacter::CharacterDeath(const FVector& ImpulseVector)
 		CameraComponent->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform); // 死亡之后摄像机会掉下去
 		DisableCharMovement();
 		
+		const FAuraGameplayTags& AuraTags = FAuraGameplayTags::Get();
+		AbilitySystemComponent->RemoveActiveEffectsWithTags(FGameplayTagContainer(AuraTags.RemoveAfterDead)); // Remove Some Effect
+		
 		APlayerController* PC = GetController<APlayerController>();
 		GameModeBase->PlayerDead(PC);
 		
@@ -249,9 +252,6 @@ void AAuraCharacter::CharacterDeath(const FVector& ImpulseVector)
 		{
 			AuraHUD->CharacterDeadStart();
 		}
-		
-		const FAuraGameplayTags& AuraTags = FAuraGameplayTags::Get();
-		AbilitySystemComponent->RemoveActiveEffectsWithTags(FGameplayTagContainer(AuraTags.RemoveAfterDead)); // Remove Secondary Attribute
 		
 		// DetachFromControllerPendingDestroy(); // UnPossess之后摄像机也不会动了，放到GM中
 		SetLifeSpan(2.f);

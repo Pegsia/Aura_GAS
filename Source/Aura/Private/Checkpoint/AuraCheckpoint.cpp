@@ -61,11 +61,12 @@ void AAuraCheckpoint::LoadActor_Implementation()
 {
 	if(bReached)
 	{
-		HandleGlowEffect();
-		if(IsValid(SaveMessageComponent))
-		{
-			SaveMessageComponent->DestroyComponent();
-		}
+		bReached = false;
+		// HandleGlowEffect();
+		// if(IsValid(SaveMessageComponent))
+		// {
+		// 	SaveMessageComponent->DestroyComponent();
+		// }
 	}
 }
 
@@ -85,14 +86,18 @@ void AAuraCheckpoint::OnBoxOverlap(UPrimitiveComponent* OverlappedComponent, AAc
 		HandleGlowEffect();
 
 		CheckpointMesh->SetRenderCustomDepth(false);
-		if(IsValid(SaveMessageComponent))
+		if(UUserWidget* Message = SaveMessageComponent->GetWidget())
 		{
-			SaveMessageComponent->DestroyComponent();
+			Message->SetVisibility(ESlateVisibility::Hidden);
 		}
+		// if(IsValid(SaveMessageComponent))
+		// {
+		// 	SaveMessageComponent->DestroyComponent();
+		// }
 		
 		if(IsValid(OtherActor) && SaveWidgetClass)
 		{
-			UAuraAbilitySystemLibrary::ShowPopUpWidget(SaveWidgetClass, OtherActor, CheckpointMesh, 3.f);
+			UAuraAbilitySystemLibrary::ShowPopUpWidget(SaveWidgetClass, OtherActor, CheckpointMesh, 1.f);
 		}
 	}
 }
