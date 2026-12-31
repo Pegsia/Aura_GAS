@@ -131,6 +131,9 @@ void UAuraAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallba
 
 void UAuraAttributeSet::HandleIncomingDamage(const FEffectProperties& Props)
 {
+	// FText Percent = FText::AsPercent(20.0);
+	// const FString PercentString = Percent.ToString();
+	// FastDecimalFormat::NumberToString(1.0f);
 	const float LocalIncomingDamage = GetIncomingDamage();
 	SetIncomingDamage(0.f);
 	
@@ -168,6 +171,16 @@ void UAuraAttributeSet::HandleIncomingDamage(const FEffectProperties& Props)
 		{
 			if(TScriptInterface<ICombatInterface> CombatInterface = Props.TargetAvatarActor)
 			{
+				// // 获取InterfacePointer
+				// ICombatInterface* InterfacePointer = CombatInterface.GetInterface();
+				// // 获取虚函数表指针地址
+				// void** VFTablePtr= (void**)InterfacePointer;
+				// // 获取虚函数表指针
+				// void* VFTable = *VFTablePtr;
+				// // 通过虚函数表调用虚函数
+				// typedef int32 (*TestInterfaceFunc)(void*, const int32);
+				// TestInterfaceFunc VFTableFunc = (TestInterfaceFunc)*((void**)VFTable + 0);
+				// int32 TestResult = VFTableFunc(InterfacePointer, 6);
 				CombatInterface->CharacterDeath(UAuraAbilitySystemLibrary::GetDeathImpulse(Props.EffectContextHandle));
 			}
 			if(Props.TargetCharacter->Implements<UPlayerInterface>()) return;

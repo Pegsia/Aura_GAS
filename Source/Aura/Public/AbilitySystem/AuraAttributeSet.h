@@ -26,6 +26,10 @@ struct FEffectProperties
 
 	FEffectProperties() {}
 
+	int A;
+	double C;
+	int B;
+	
 	FGameplayEffectContextHandle EffectContextHandle;
 	
 	// Effect Source

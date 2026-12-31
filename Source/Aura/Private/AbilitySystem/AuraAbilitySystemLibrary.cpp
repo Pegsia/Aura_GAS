@@ -16,6 +16,7 @@
 #include "Aura/Aura.h"
 #include "ScalableFloat.h"
 #include "Components/WidgetComponent.h"
+#include "Engine/OverlapResult.h"
 
 DECLARE_CYCLE_STAT(TEXT("GetPlayersWithinRadius"), STAT_GetPlayersWithinRadius, STATGROUP_Aura);
 

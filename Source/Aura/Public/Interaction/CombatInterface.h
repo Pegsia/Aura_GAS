@@ -105,4 +105,6 @@ public:
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
 	void SetIsShocked(bool InIsShocked);
 
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
+	int32 TestInterface(const int32 TestValue);
 };

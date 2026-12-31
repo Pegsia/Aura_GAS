@@ -53,6 +53,7 @@ public:
 	virtual FOnDamageTakenSignature& GetOnDamageTakenDelegate() override;
 	virtual bool GetIsShocked_Implementation() const override;
 	virtual void SetIsShocked_Implementation(bool InIsShocked) override;
+	virtual int32 TestInterface_Implementation(const int32 TestValue) override {return TestValue * 3;};
 	//~ End ICombatInterface
 
 	FOnASCRegisteredSignature OnASCRegisteredDelegate;

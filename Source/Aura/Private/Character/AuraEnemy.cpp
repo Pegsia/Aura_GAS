@@ -8,10 +8,10 @@
 #include "AuraAttributeSet.h"
 #include "AuraEffectActor.h"
 #include "AuraGameplayTags.h"
-#include "UMG/Public/Components/WidgetComponent.h"
 #include "AuraUserWidget.h"
 #include "BehaviorTree/BehaviorTree.h"
 #include "BehaviorTree/BlackboardComponent.h"
+#include "Components/WidgetComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 AAuraEnemy::AAuraEnemy()
